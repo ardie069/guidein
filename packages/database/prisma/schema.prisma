@@ -1,0 +1,263 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  PARTNER
+  CUSTOMER
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT // Menunggu pembayaran
+  PAID // Pembayaran diterima
+  ON_DUTY // Sedang dalam perjalanan
+  COMPLETED // Perjalanan selesai
+  CANCELLED // Pembatalan perjalanan
+}
+
+enum ServiceType {
+  EQUIPMENT
+  LOGISTICS
+  GUID
+}
+
+model User {
+  uuid      String    @id @default(cuid())
+  nama      String
+  email     String    @unique
+  password  String
+  role      Role      @default(CUSTOMER)
+  phone     String?
+  addresses String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  // Relasi ke Partner_profile
+  partnerProfile  PartnerProfile?
+  // Relasi ke CustomerProfile
+  customerProfile CustomerProfile?
+
+  @@map("users")
+}
+
+model PartnerProfile {
+  uuid   String @id @default(cuid())
+  // relasi ke User
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [uuid])
+
+  bio                  String?
+  ktp                  String?
+  is_identity_verified Boolean   @default(false)
+  bank_account         Json?
+  is_open_for_booking  Boolean   @default(false)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @default(now())
+  deletedAt            DateTime?
+
+  // Relasi ke PartnetCertificates
+  partnerCertificates   PartnetCertificates?
+  // Relasi Ke PartnerScheduleBlocks
+  partnerScheduleBlocks PartnerScheduleBlocks[]
+  services              Services[]
+  mountainBadges        MountainBadges[]
+  partnerAddonConfigs   PartnerAddonConfig[]
+  bookings              Bookings[]
+
+  @@map("partner_profiles")
+}
+
+model CustomerProfile {
+  uuid   String @id @default(cuid())
+  // relasi ke User
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [uuid])
+
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @default(now())
+  deletedAt DateTime?
+  bookings  Bookings[]
+
+  @@map("customer_profiles")
+}
+
+model PartnetCertificates {
+  uuid      String          @id @default(cuid())
+  // Relasi ke PartnerProfile
+  partnerId String          @unique
+  partner   PartnerProfile? @relation(fields: [partnerId], references: [uuid])
+
+  imgUrl      String
+  description String?
+  is_verified Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now())
+  deletedAt   DateTime?
+
+  @@map("partner_certificates")
+}
+
+model PartnerScheduleBlocks {
+  uuid String @id @default(cuid())
+
+  // Relasi ke Partner Profile
+  partnerId String
+  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+
+  startDate DateTime  @db.Date
+  endDate   DateTime  @db.Date
+  reason    String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@map("partner_schedule_blocks")
+}
+
+model Services {
+  uuid      String         @id @default(cuid())
+  // Relasi ke Partner Profile
+  partnerId String
+  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+
+  // Relasi ke Mountains
+  mountainId String
+  mountain   Mountains? @relation(fields: [mountainId], references: [uuid])
+
+  title         String
+  description   String
+  base_price    Decimal         @db.Decimal(15, 2)
+  is_active     Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @default(now())
+  deletedAt     DateTime?
+  // Relasi ke ServiceAddons
+  serviceAddons ServiceAddons[]
+  bookings      Bookings[]
+
+  @@map("services")
+}
+
+model Mountains {
+  uuid            String           @id @default(cuid())
+  name            String
+  description     String
+  location        Json
+  elevation       Int
+  image           String?
+  additional_info Json?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @default(now())
+  deletedAt       DateTime?
+  // Relasi ke Services
+  services        Services[]
+  // Relasi ke MountainBadges
+  mountainBadges  MountainBadges[]
+
+  @@map("mountains")
+}
+
+model ServiceAddons {
+  uuid String @id @default(cuid())
+
+  // Relasi ke Services
+  serviceId String
+  service   Services? @relation(fields: [serviceId], references: [uuid])
+
+  name                String
+  defaultPrice        Decimal              @db.Decimal(10, 2)
+  type                ServiceType
+  is_active           Boolean              @default(true)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @default(now())
+  deletedAt           DateTime?
+  // Relasi ke PartnerAddonConfig
+  partnerAddonConfigs PartnerAddonConfig[]
+
+  @@map("service_addons")
+}
+
+model PartnerAddonConfig {
+  uuid String @id @default(cuid())
+
+  // Relasi ke PartnerProfile
+  partnerId String
+  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+  // Relasi ke ServiceAddons
+  addonId   String
+  addon     ServiceAddons  @relation(fields: [addonId], references: [uuid])
+
+  isActive      Boolean   @default(true)
+  customerPrice Decimal   @db.Decimal(10, 2)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now())
+  deletedAt     DateTime?
+
+  @@unique([partnerId, addonId])
+  @@map("partner_addon_configs")
+}
+
+model MountainBadges {
+  uuid       String    @id @default(cuid())
+  // Relasi ke Mountains
+  mountainId String
+  mountain   Mountains @relation(fields: [mountainId], references: [uuid])
+
+  // Relasi Ke PartnerProfile
+  partnerId String
+  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+
+  proofPhotoUrl String
+  is_verified   Boolean @default(false)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@map("mountain_badges")
+}
+
+model Bookings {
+  uuid        String @id @default(cuid())
+  bookingCode String @unique
+
+  // Relasi ke CustomerProfile
+  customerId String
+  customer   CustomerProfile @relation(fields: [customerId], references: [uuid])
+
+  // Relasi ke Services
+  serviceId String
+  service   Services @relation(fields: [serviceId], references: [uuid])
+
+  // Relasi ke PartnerProfile
+  partnerId String
+  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+
+  totalPrice Decimal       @db.Decimal(15, 2)
+  status     BookingStatus @default(PENDING_PAYMENT)
+
+  orderDetails         Json
+  uploadedRequiredDocs Json?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@map("bookings")
+}
