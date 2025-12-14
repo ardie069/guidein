@@ -174,15 +174,17 @@ model Services {
   mountainId String
   mountain   Mountains? @relation(fields: [mountainId], references: [id])
 
-  title         String
-  description   String
-  base_price    Decimal         @db.Decimal(15, 2)
-  is_active     Boolean         @default(true)
+  title       String
+  description String
+  base_price  Decimal @db.Decimal(15, 2)
+  is_active   Boolean @default(true)
+
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @default(now())
   deletedAt     DateTime?
   // Relasi ke ServiceAddons
   serviceAddons ServiceAddons[]
+  // Relasi ke Bookings
   bookings      Bookings[]
 
   @@map("services")
@@ -203,6 +205,7 @@ model Mountains {
   services        Services[]
   // Relasi ke MountainBadges
   mountainBadges  MountainBadges[]
+  // Relasi ke DriverProfile
   driverProfiles  DriverProfile[]
 
   @@map("mountains")
@@ -228,6 +231,7 @@ model ServiceAddons {
   @@map("service_addons")
 }
 
+// Tabel penghubung antara Partner dan ServiceAddons
 model PartnerAddonConfig {
   id String @id @default(cuid())
 

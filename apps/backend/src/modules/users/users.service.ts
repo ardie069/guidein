@@ -5,7 +5,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { ResponseData, ResponseProps } from 'src/middleware/ResponseData';
 import { User, Prisma } from 'generated/prisma/client';
 import { PaginationDto } from 'src/common/pagination/dto/pagination.dto';
-import { paginate, PagingResult } from 'src/common/pagination/paginatiob';
+import { paginate, PagingResult } from 'src/common/pagination/pagination';
 
 @Injectable()
 export class UsersService {
