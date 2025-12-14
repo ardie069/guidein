@@ -27,6 +27,12 @@ enum BookingStatus {
   CANCELLED // Pembatalan perjalanan
 }
 
+enum VehicleType {
+  MOTORCYCLE
+  CAR
+  OTHER
+}
+
 enum ServiceType {
   EQUIPMENT
   LOGISTICS
@@ -34,8 +40,8 @@ enum ServiceType {
 }
 
 model User {
-  uuid      String    @id @default(cuid())
-  nama      String
+  id        String    @id @default(cuid())
+  name      String
   email     String    @unique
   password  String
   role      Role      @default(CUSTOMER)
@@ -49,18 +55,20 @@ model User {
   partnerProfile  PartnerProfile?
   // Relasi ke CustomerProfile
   customerProfile CustomerProfile?
+  // Relasi ke DriverProfile
+  driverProfile   DriverProfile?
 
   @@map("users")
 }
 
 model PartnerProfile {
-  uuid   String @id @default(cuid())
+  id     String @id @default(cuid())
   // relasi ke User
   userId String @unique
-  user   User   @relation(fields: [userId], references: [uuid])
+  user   User   @relation(fields: [userId], references: [id])
 
   bio                  String?
-  ktp                  String?
+  ktp                  String? // URL IMG ktp
   is_identity_verified Boolean   @default(false)
   bank_account         Json?
   is_open_for_booking  Boolean   @default(false)
@@ -68,37 +76,66 @@ model PartnerProfile {
   updatedAt            DateTime  @default(now())
   deletedAt            DateTime?
 
-  // Relasi ke PartnetCertificates
-  partnerCertificates   PartnetCertificates?
+  // Relasi ke PartnerCertificates
+  partnerCertificates   PartnerCertificates?
   // Relasi Ke PartnerScheduleBlocks
   partnerScheduleBlocks PartnerScheduleBlocks[]
+  // Relasi ke Services
   services              Services[]
+  // Relasi ke Mountains
   mountainBadges        MountainBadges[]
+  // Relasi ke PartnerAddonConfig
   partnerAddonConfigs   PartnerAddonConfig[]
+  // Relasi ke Bookings
   bookings              Bookings[]
 
   @@map("partner_profiles")
 }
 
 model CustomerProfile {
-  uuid   String @id @default(cuid())
+  id     String @id @default(cuid())
   // relasi ke User
   userId String @unique
-  user   User   @relation(fields: [userId], references: [uuid])
+  user   User   @relation(fields: [userId], references: [id])
 
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @default(now())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
   deletedAt DateTime?
-  bookings  Bookings[]
+
+  // Relasi ke Bookings
+  bookings Bookings[]
 
   @@map("customer_profiles")
 }
 
-model PartnetCertificates {
-  uuid      String          @id @default(cuid())
+// Ojek 
+model DriverProfile {
+  id     String @id @default(cuid())
+  // relasi ke User
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+
+  vehicleType  VehicleType
+  vehiclePlate String
+  basePrice    Decimal     @db.Decimal(10, 2)
+
+  // relasi ke gunung
+  mountainId String
+  mountain   Mountains @relation(fields: [mountainId], references: [id])
+
+  is_verified Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now())
+  deletedAt   DateTime?
+
+  @@map("driver_profiles")
+}
+
+model PartnerCertificates {
+  id        String          @id @default(cuid())
   // Relasi ke PartnerProfile
   partnerId String          @unique
-  partner   PartnerProfile? @relation(fields: [partnerId], references: [uuid])
+  partner   PartnerProfile? @relation(fields: [partnerId], references: [id])
 
   imgUrl      String
   description String?
@@ -111,11 +148,11 @@ model PartnetCertificates {
 }
 
 model PartnerScheduleBlocks {
-  uuid String @id @default(cuid())
+  id String @id @default(cuid())
 
   // Relasi ke Partner Profile
   partnerId String
-  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+  partner   PartnerProfile @relation(fields: [partnerId], references: [id])
 
   startDate DateTime  @db.Date
   endDate   DateTime  @db.Date
@@ -128,14 +165,14 @@ model PartnerScheduleBlocks {
 }
 
 model Services {
-  uuid      String         @id @default(cuid())
+  id        String         @id @default(cuid())
   // Relasi ke Partner Profile
   partnerId String
-  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+  partner   PartnerProfile @relation(fields: [partnerId], references: [id])
 
   // Relasi ke Mountains
   mountainId String
-  mountain   Mountains? @relation(fields: [mountainId], references: [uuid])
+  mountain   Mountains? @relation(fields: [mountainId], references: [id])
 
   title         String
   description   String
@@ -152,7 +189,7 @@ model Services {
 }
 
 model Mountains {
-  uuid            String           @id @default(cuid())
+  id              String           @id @default(cuid())
   name            String
   description     String
   location        Json
@@ -166,16 +203,17 @@ model Mountains {
   services        Services[]
   // Relasi ke MountainBadges
   mountainBadges  MountainBadges[]
+  driverProfiles  DriverProfile[]
 
   @@map("mountains")
 }
 
 model ServiceAddons {
-  uuid String @id @default(cuid())
+  id String @id @default(cuid())
 
   // Relasi ke Services
   serviceId String
-  service   Services? @relation(fields: [serviceId], references: [uuid])
+  service   Services? @relation(fields: [serviceId], references: [id])
 
   name                String
   defaultPrice        Decimal              @db.Decimal(10, 2)
@@ -191,14 +229,14 @@ model ServiceAddons {
 }
 
 model PartnerAddonConfig {
-  uuid String @id @default(cuid())
+  id String @id @default(cuid())
 
   // Relasi ke PartnerProfile
   partnerId String
-  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+  partner   PartnerProfile @relation(fields: [partnerId], references: [id])
   // Relasi ke ServiceAddons
   addonId   String
-  addon     ServiceAddons  @relation(fields: [addonId], references: [uuid])
+  addon     ServiceAddons  @relation(fields: [addonId], references: [id])
 
   isActive      Boolean   @default(true)
   customerPrice Decimal   @db.Decimal(10, 2)
@@ -211,14 +249,14 @@ model PartnerAddonConfig {
 }
 
 model MountainBadges {
-  uuid       String    @id @default(cuid())
+  id         String    @id @default(cuid())
   // Relasi ke Mountains
   mountainId String
-  mountain   Mountains @relation(fields: [mountainId], references: [uuid])
+  mountain   Mountains @relation(fields: [mountainId], references: [id])
 
   // Relasi Ke PartnerProfile
   partnerId String
-  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+  partner   PartnerProfile @relation(fields: [partnerId], references: [id])
 
   proofPhotoUrl String
   is_verified   Boolean @default(false)
@@ -231,20 +269,20 @@ model MountainBadges {
 }
 
 model Bookings {
-  uuid        String @id @default(cuid())
+  id          String @id @default(cuid())
   bookingCode String @unique
 
   // Relasi ke CustomerProfile
   customerId String
-  customer   CustomerProfile @relation(fields: [customerId], references: [uuid])
+  customer   CustomerProfile @relation(fields: [customerId], references: [id])
 
   // Relasi ke Services
   serviceId String
-  service   Services @relation(fields: [serviceId], references: [uuid])
+  service   Services @relation(fields: [serviceId], references: [id])
 
   // Relasi ke PartnerProfile
   partnerId String
-  partner   PartnerProfile @relation(fields: [partnerId], references: [uuid])
+  partner   PartnerProfile @relation(fields: [partnerId], references: [id])
 
   startDate DateTime @db.Date
   endDate   DateTime @db.Date

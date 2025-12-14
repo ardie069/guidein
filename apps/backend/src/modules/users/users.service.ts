@@ -1,26 +1,135 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { PrismaService } from '../../prisma/prisma.service';
+import { ResponseData, ResponseProps } from 'src/middleware/ResponseData';
+import { User, Prisma } from 'generated/prisma/client';
+import { PaginationDto } from 'src/common/pagination/dto/pagination.dto';
+import { paginate, PagingResult } from 'src/common/pagination/paginatiob';
 
 @Injectable()
 export class UsersService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+  constructor(private prisma: PrismaService) {}
+
+  async create(createUserDto: CreateUserDto): Promise<ResponseProps<object>> {
+    try {
+      await this.prisma.user.create({
+        data: {
+          ...createUserDto,
+        },
+      });
+    } catch (error) {
+      console.log(error);
+      throw new NotFoundException({
+        code: 500,
+        status: 'FAILURE',
+        message: 'Internal Server Error',
+      });
+    }
+
+    return ResponseData(
+      {
+        message: 'User created successfully',
+      },
+      'SUCCESS',
+      201,
+    );
   }
 
-  findAll() {
-    return `This action returns all users`;
+  async findAll(
+    paginationDto: PaginationDto,
+  ): Promise<PagingResult<Partial<User>[]>> {
+    const baseWhere: Prisma.UserWhereInput = {
+      deletedAt: null,
+    };
+
+    let where: Prisma.UserWhereInput = baseWhere;
+    let searchWhere: Prisma.UserWhereInput = {};
+
+    if (paginationDto.search) {
+      searchWhere = {
+        OR: [
+          { name: { contains: paginationDto.search, mode: 'insensitive' } },
+          { id: { contains: paginationDto.search, mode: 'insensitive' } },
+        ],
+      };
+    }
+
+    where = {
+      AND: [baseWhere, searchWhere],
+    };
+
+    const queryOptions: Prisma.UserFindManyArgs = {
+      where,
+      orderBy: {
+        createdAt: 'desc',
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        phone: true,
+        addresses: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    };
+    return paginate<typeof this.prisma.user>(
+      this.prisma.user,
+      paginationDto.page,
+      paginationDto.limit,
+      queryOptions,
+    );
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async findOne(id: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: id, deletedAt: null },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        phone: true,
+        addresses: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException({
+        code: 404,
+        status: 'FAILURE',
+        message: 'User not found',
+      });
+    }
+
+    return ResponseData(user, 'SUCCESS', 200);
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
+  async update(id: string, updateUserDto: UpdateUserDto) {
+    await this.findOne(id);
+
+    const result = await this.prisma.user.update({
+      where: { id: id },
+      data: {
+        ...updateUserDto,
+      },
+    });
+
+    return ResponseData(result, 'SUCCESS', 200);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async remove(id: string) {
+    await this.findOne(id);
+
+    const result = this.prisma.user.update({
+      where: { id: id },
+      data: {
+        deletedAt: new Date(),
+      },
+    });
+
+    return ResponseData(result, 'SUCCESS', 200);
   }
 }
