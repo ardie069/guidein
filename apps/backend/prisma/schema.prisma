@@ -14,7 +14,7 @@ datasource db {
 }
 
 enum Role {
-  ADMIN
+  DRIVER
   PARTNER
   CUSTOMER
 }
@@ -40,16 +40,17 @@ enum ServiceType {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  name      String
-  email     String    @unique
-  password  String
-  role      Role      @default(CUSTOMER)
-  phone     String?
-  addresses String
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
-  deletedAt DateTime?
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  password      String
+  role          Role      @default(CUSTOMER)
+  is_superadmin Boolean   @default(false)
+  phone         String?
+  addresses     String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now())
+  deletedAt     DateTime?
 
   // Relasi ke Partner_profile
   partnerProfile  PartnerProfile?
