@@ -30,6 +30,7 @@ export default function LoginScreen() {
     router.push("/customer");
   };
   const { login } = useAuth();
+
   return (
     <View className="p-5">
       <VStack className="mt-20">

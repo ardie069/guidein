@@ -9,7 +9,7 @@ export default function Index() {
   }
 
   if (!user) {
-    return <Redirect href="/(auth)/login" />;
+    return <Redirect href="/(auth)" />;
   }
 
   switch (user.role_active) {
