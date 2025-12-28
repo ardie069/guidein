@@ -6,7 +6,13 @@ export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get()
-  getHello(): string {
+  getHello(): Promise<{
+    status: string;
+    message: string;
+    uptime: number;
+    version: string;
+    environment: string;
+  }> {
     return this.appService.getHello();
   }
 }

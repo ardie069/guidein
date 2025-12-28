@@ -37,7 +37,6 @@ export class ServiceAddonsService {
       201,
     );
   }
-
   async findAll(
     paginationDto: PaginationDto,
   ): Promise<PagingResult<Partial<ServiceAddons>[]>> {

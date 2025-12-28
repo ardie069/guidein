@@ -6,6 +6,7 @@ import { ResponseData, ResponseProps } from 'src/middleware/ResponseData';
 import { User, Prisma } from 'generated/prisma/client';
 import { PaginationDto } from 'src/common/pagination/dto/pagination.dto';
 import { paginate, PagingResult } from 'src/common/pagination/pagination';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
@@ -13,9 +14,13 @@ export class UsersService {
 
   async create(createUserDto: CreateUserDto): Promise<ResponseProps<object>> {
     try {
+      const { password, ...rest } = createUserDto;
+      const hashedPassword = await bcrypt.hash(password, 10);
+
       await this.prisma.user.create({
         data: {
-          ...createUserDto,
+          ...rest,
+          password: hashedPassword,
         },
       });
     } catch (error) {
@@ -90,6 +95,7 @@ export class UsersService {
         name: true,
         email: true,
         phone: true,
+        status: true,
         addresses: true,
         createdAt: true,
         updatedAt: true,
@@ -107,13 +113,19 @@ export class UsersService {
     return ResponseData(user, 'SUCCESS', 200);
   }
 
-  async update(id: string, updateUserDto: UpdateUserDto) {
+  async update(id: string, updateUserDto: Partial<UpdateUserDto>) {
     await this.findOne(id);
+
+    if (updateUserDto.password) {
+      const hashedPassword = await bcrypt.hash(updateUserDto.password, 10);
+      updateUserDto.password = hashedPassword;
+    }
 
     const result = await this.prisma.user.update({
       where: { id: id },
       data: {
         ...updateUserDto,
+        updatedAt: new Date(),
       },
     });
 
@@ -123,7 +135,7 @@ export class UsersService {
   async remove(id: string) {
     await this.findOne(id);
 
-    const result = this.prisma.user.update({
+    const result = await this.prisma.user.update({
       where: { id: id },
       data: {
         deletedAt: new Date(),

@@ -22,7 +22,7 @@ export async function paginate<T extends ModelDelegate>(
   options?: FindManyArgs<T>,
 ): Promise<PagingResult<Awaited<ReturnType<T['findMany']>>>> {
   const skip = (page - 1) * limit;
-  const take = limit;
+  const take = Number(limit);
 
   const where: unknown = options?.where || {};
 
@@ -38,8 +38,8 @@ export async function paginate<T extends ModelDelegate>(
     meta: {
       totalItems,
       totalPages,
-      currentPage: page,
-      pageSize: limit,
+      currentPage: Number(page),
+      pageSize: Number(limit),
     },
   };
 }

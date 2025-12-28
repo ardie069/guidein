@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { PrismaModule } from './prisma/prisma.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { PartnerProfileModule } from './modules/partner-profile/partner-profile.module';
 import { CustomerProfileModule } from './modules/customer-profile/customer-profile.module';
@@ -17,6 +18,7 @@ import { BookingsModule } from './modules/bookings/bookings.module';
 @Module({
   imports: [
     PrismaModule,
+    AuthModule,
     UsersModule,
     PartnerProfileModule,
     CustomerProfileModule,
