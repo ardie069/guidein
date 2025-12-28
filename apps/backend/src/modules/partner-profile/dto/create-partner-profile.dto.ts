@@ -21,9 +21,10 @@ export class CreatePartnerProfileDto {
 
   @IsBoolean()
   @IsNotEmpty()
-  isOpenForBooking!: boolean;
+  is_open_for_booking!: boolean;
 
   @IsJSON()
-  @IsNotEmpty()
-  bankAccount!: string;
+  @IsString()
+  @IsOptional()
+  bank_account!: string;
 }

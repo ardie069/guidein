@@ -14,20 +14,9 @@ export class ServicesService {
   async create(
     createServiceDto: CreateServiceDto,
   ): Promise<ResponseProps<object>> {
-    try {
-      await this.prisma.services.create({
-        data: {
-          ...createServiceDto,
-        },
-      });
-    } catch (error) {
-      console.log(error);
-      throw new NotFoundException({
-        code: 500,
-        status: 'FAILURE',
-        message: 'Internal Server Error',
-      });
-    }
+    await this.prisma.services.create({
+      data: createServiceDto,
+    });
 
     return ResponseData(
       {
@@ -52,7 +41,13 @@ export class ServicesService {
       searchWhere = {
         OR: [
           { title: { contains: paginationDto.search, mode: 'insensitive' } },
-          { id: { contains: paginationDto.search, mode: 'insensitive' } },
+          {
+            partner: {
+              user: {
+                name: { contains: paginationDto.search, mode: 'insensitive' },
+              },
+            },
+          },
         ],
       };
     }
@@ -79,11 +74,6 @@ export class ServicesService {
                 name: true,
               },
             },
-          },
-        },
-        mountain: {
-          select: {
-            name: true,
           },
         },
         bookings: true,
@@ -116,11 +106,6 @@ export class ServicesService {
                 name: true,
               },
             },
-          },
-        },
-        mountain: {
-          select: {
-            name: true,
           },
         },
         bookings: true,

@@ -95,10 +95,11 @@ model PartnerProfile {
 }
 
 model CustomerProfile {
-  id     String @id @default(cuid())
+  id           String @id @default(cuid())
   // relasi ke User
-  userId String @unique
-  user   User   @relation(fields: [userId], references: [id])
+  userId       String @unique
+  user         User   @relation(fields: [userId], references: [id])
+  bank_account Json?
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @default(now())
@@ -172,10 +173,6 @@ model Services {
   partnerId String
   partner   PartnerProfile @relation(fields: [partnerId], references: [id])
 
-  // Relasi ke Mountains
-  mountainId String
-  mountain   Mountains? @relation(fields: [mountainId], references: [id])
-
   title       String
   description String
   base_price  Decimal @db.Decimal(15, 2)
@@ -193,22 +190,21 @@ model Services {
 }
 
 model Mountains {
-  id              String           @id @default(cuid())
+  id              String    @id @default(cuid())
   name            String
   description     String
   location        Json
   elevation       Int
   image           String?
   additional_info Json?
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @default(now())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now())
   deletedAt       DateTime?
-  // Relasi ke Services
-  services        Services[]
+
   // Relasi ke MountainBadges
-  mountainBadges  MountainBadges[]
+  mountainBadges MountainBadges[]
   // Relasi ke DriverProfile
-  driverProfiles  DriverProfile[]
+  driverProfiles DriverProfile[]
 
   @@map("mountains")
 }

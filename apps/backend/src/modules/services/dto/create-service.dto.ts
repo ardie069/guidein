@@ -1,13 +1,9 @@
-import { IsBoolean, IsNotEmpty, IsString } from 'class-validator';
+import { IsBoolean, IsInt, IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateServiceDto {
   @IsString()
   @IsNotEmpty()
   partnerId!: string;
-
-  @IsString()
-  @IsNotEmpty()
-  mountainId!: string;
 
   @IsString()
   @IsNotEmpty()
@@ -17,9 +13,9 @@ export class CreateServiceDto {
   @IsNotEmpty()
   description!: string;
 
-  @IsString()
+  @IsInt()
   @IsNotEmpty()
-  base_price!: string;
+  base_price!: number;
 
   @IsBoolean()
   @IsNotEmpty()

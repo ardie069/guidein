@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ConflictException,
+} from '@nestjs/common';
 import { CreateCustomerProfileDto } from './dto/create-customer-profile.dto';
 import { UpdateCustomerProfileDto } from './dto/update-customer-profile.dto';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -14,20 +18,33 @@ export class CustomerProfileService {
   async create(
     createCustomerProfileDto: CreateCustomerProfileDto,
   ): Promise<ResponseProps<object>> {
-    try {
-      await this.prisma.customerProfile.create({
-        data: {
-          ...createCustomerProfileDto,
-        },
-      });
-    } catch (error) {
-      console.log(error);
-      throw new NotFoundException({
-        code: 500,
+    const { userId, bank_account, ...rest } = createCustomerProfileDto;
+
+    const exist = await this.prisma.customerProfile.findFirst({
+      where: {
+        userId: userId,
+      },
+    });
+
+    if (exist) {
+      throw new ConflictException({
+        code: 409,
         status: 'FAILURE',
-        message: 'Internal Server Error',
+        message: 'User already exist',
       });
     }
+
+    const bankAccount: Prisma.JsonArray = JSON.parse(
+      bank_account,
+    ) as Prisma.JsonArray;
+
+    await this.prisma.customerProfile.create({
+      data: {
+        ...rest,
+        userId: userId,
+        bank_account: bankAccount,
+      },
+    });
 
     return ResponseData(
       {
@@ -53,6 +70,14 @@ export class CustomerProfileService {
         OR: [
           { userId: { contains: paginationDto.search, mode: 'insensitive' } },
           { id: { contains: paginationDto.search, mode: 'insensitive' } },
+          {
+            user: {
+              name: {
+                contains: paginationDto.search,
+                mode: 'insensitive',
+              },
+            },
+          },
         ],
       };
     }
@@ -68,15 +93,16 @@ export class CustomerProfileService {
       },
       select: {
         id: true,
+        bank_account: true,
         user: {
           select: {
+            id: true,
             name: true,
             email: true,
             phone: true,
             addresses: true,
           },
         },
-
         createdAt: true,
         updatedAt: true,
       },
@@ -94,6 +120,7 @@ export class CustomerProfileService {
       where: { id: id, deletedAt: null },
       select: {
         id: true,
+        bank_account: true,
         user: {
           select: {
             name: true,
@@ -135,7 +162,7 @@ export class CustomerProfileService {
   async remove(id: string) {
     await this.findOne(id);
 
-    const result = this.prisma.customerProfile.update({
+    const result = await this.prisma.customerProfile.update({
       where: { id: id },
       data: {
         deletedAt: new Date(),

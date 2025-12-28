@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreatePartnerProfileDto } from './dto/create-partner-profile.dto';
 import { UpdatePartnerProfileDto } from './dto/update-partner-profile.dto';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -14,21 +18,34 @@ export class PartnerProfileService {
   async create(
     createPartnerProfileDto: CreatePartnerProfileDto,
   ): Promise<ResponseProps<object>> {
-    try {
-      await this.prisma.partnerProfile.create({
-        data: {
-          ...createPartnerProfileDto,
-          is_identity_verified: false,
-        },
-      });
-    } catch (error) {
-      console.log(error);
-      throw new NotFoundException({
-        code: 500,
+    const { userId, bank_account, ...rest } = createPartnerProfileDto;
+    // cari id jika user ada
+    const exist = await this.prisma.partnerProfile.findFirst({
+      where: {
+        userId: userId,
+      },
+    });
+
+    if (exist) {
+      throw new ConflictException({
+        code: 409,
         status: 'FAILURE',
-        message: 'Internal Server Error',
+        message: 'User already exist',
       });
     }
+
+    const bankAccount: Prisma.JsonArray = JSON.parse(
+      bank_account,
+    ) as Prisma.JsonArray;
+
+    await this.prisma.partnerProfile.create({
+      data: {
+        ...rest,
+        userId: userId,
+        is_identity_verified: false,
+        bank_account: bankAccount,
+      },
+    });
 
     return ResponseData(
       {
@@ -54,6 +71,11 @@ export class PartnerProfileService {
         OR: [
           { userId: { contains: paginationDto.search, mode: 'insensitive' } },
           { id: { contains: paginationDto.search, mode: 'insensitive' } },
+          {
+            user: {
+              name: { contains: paginationDto.search, mode: 'insensitive' },
+            },
+          },
         ],
       };
     }
@@ -71,6 +93,7 @@ export class PartnerProfileService {
         id: true,
         user: {
           select: {
+            id: true,
             name: true,
             email: true,
             phone: true,
@@ -92,13 +115,14 @@ export class PartnerProfileService {
     );
   }
 
-  async findOne(id: string) {
+  async findOne(id: string): Promise<ResponseProps<Partial<PartnerProfile>>> {
     const result = await this.prisma.partnerProfile.findUnique({
       where: { id: id, deletedAt: null },
       select: {
         id: true,
         user: {
           select: {
+            id: true,
             name: true,
             email: true,
             phone: true,
@@ -124,7 +148,10 @@ export class PartnerProfileService {
     return ResponseData(result, 'SUCCESS', 200);
   }
 
-  async update(id: string, updatePartnerProfileDto: UpdatePartnerProfileDto) {
+  async update(
+    id: string,
+    updatePartnerProfileDto: Partial<UpdatePartnerProfileDto>,
+  ) {
     await this.findOne(id);
 
     const result = await this.prisma.partnerProfile.update({
@@ -140,7 +167,7 @@ export class PartnerProfileService {
   async remove(id: string) {
     await this.findOne(id);
 
-    const result = this.prisma.partnerProfile.update({
+    const result = await this.prisma.partnerProfile.update({
       where: { id: id },
       data: {
         deletedAt: new Date(),
