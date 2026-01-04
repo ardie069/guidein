@@ -1653,12 +1653,26 @@
       "description": "Partner schedule block management endpoints (unavailable dates)"
     }
   ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
   "variable": [
     {
-      "id": "182ca273-8a2f-41f8-8ad4-3cc51763730a",
+      "id": "931b0773-c9fd-4af1-88e2-1a975e48a50c",
       "key": "baseUrl",
-      "value": "http://localhost:3000",
-      "type": "string"
+      "value": "http://localhost:3000"
+    },
+    {
+      "id": "3a033b13-a984-4c50-861b-e1bba193faf2",
+      "key": "token",
+      "value": ""
     }
   ]
 }
