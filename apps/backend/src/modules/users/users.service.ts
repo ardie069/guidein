@@ -13,24 +13,27 @@ export class UsersService {
   constructor(private prisma: PrismaService) {}
 
   async create(createUserDto: CreateUserDto): Promise<ResponseProps<object>> {
-    try {
-      const { password, ...rest } = createUserDto;
-      const hashedPassword = await bcrypt.hash(password, 10);
+    const existingUser = await this.prisma.user.findUnique({
+      where: { email: createUserDto.email },
+    });
 
-      await this.prisma.user.create({
-        data: {
-          ...rest,
-          password: hashedPassword,
-        },
-      });
-    } catch (error) {
-      console.log(error);
+    if (existingUser) {
       throw new NotFoundException({
-        code: 500,
+        code: 400,
         status: 'FAILURE',
-        message: 'Internal Server Error',
+        message: 'User already exists',
       });
     }
+
+    const { password, ...rest } = createUserDto;
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    await this.prisma.user.create({
+      data: {
+        ...rest,
+        password: hashedPassword,
+      },
+    });
 
     return ResponseData(
       {

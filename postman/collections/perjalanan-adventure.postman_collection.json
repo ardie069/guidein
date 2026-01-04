@@ -1,0 +1,684 @@
+{
+  "info": {
+    "name": "Perjalanan Adventure API",
+    "_postman_id": "perjalanan-adventure-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}",
+        "description": "Get API health status and info"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"\",\n  \"password\": \"\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login",
+        "description": "User login"
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"\",\n  \"password\": \"\",\n  \"name\": \"\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register",
+        "description": "User registration"
+      }
+    },
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/users",
+        "description": "Create a new user"
+      }
+    },
+    {
+      "name": "Get All Users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users",
+        "description": "Get all users"
+      }
+    },
+    {
+      "name": "Get User by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users/:id",
+        "description": "Get a user by ID"
+      }
+    },
+    {
+      "name": "Update User",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/users/:id",
+        "description": "Update a user by ID"
+      }
+    },
+    {
+      "name": "Delete User",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/users/:id",
+        "description": "Delete a user by ID"
+      }
+    },
+    {
+      "name": "Create Customer Profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/customer-profile",
+        "description": "Create a customer profile"
+      }
+    },
+    {
+      "name": "Get All Customer Profiles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/customer-profile",
+        "description": "Get all customer profiles"
+      }
+    },
+    {
+      "name": "Get Customer Profile by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/customer-profile/:id",
+        "description": "Get a customer profile by ID"
+      }
+    },
+    {
+      "name": "Update Customer Profile",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/customer-profile/:id",
+        "description": "Update a customer profile by ID"
+      }
+    },
+    {
+      "name": "Delete Customer Profile",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/customer-profile/:id",
+        "description": "Delete a customer profile by ID"
+      }
+    },
+    {
+      "name": "Create Partner Profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/partner-profile",
+        "description": "Create a partner profile"
+      }
+    },
+    {
+      "name": "Get All Partner Profiles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/partner-profile",
+        "description": "Get all partner profiles"
+      }
+    },
+    {
+      "name": "Get Partner Profile by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/partner-profile/:id",
+        "description": "Get a partner profile by ID"
+      }
+    },
+    {
+      "name": "Update Partner Profile",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/partner-profile/:id",
+        "description": "Update a partner profile by ID"
+      }
+    },
+    {
+      "name": "Delete Partner Profile",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/partner-profile/:id",
+        "description": "Delete a partner profile by ID"
+      }
+    },
+    {
+      "name": "Create Partner Certificate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/partner-certificates",
+        "description": "Create a partner certificate"
+      }
+    },
+    {
+      "name": "Get All Partner Certificates",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/partner-certificates",
+        "description": "Get all partner certificates"
+      }
+    },
+    {
+      "name": "Get Partner Certificate by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/partner-certificates/:id",
+        "description": "Get a partner certificate by ID"
+      }
+    },
+    {
+      "name": "Update Partner Certificate",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/partner-certificates/:id",
+        "description": "Update a partner certificate by ID"
+      }
+    },
+    {
+      "name": "Delete Partner Certificate",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/partner-certificates/:id",
+        "description": "Delete a partner certificate by ID"
+      }
+    },
+    {
+      "name": "Create Partner Schedule Block",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/partner-schedule-blocks",
+        "description": "Create a partner schedule block"
+      }
+    },
+    {
+      "name": "Get All Partner Schedule Blocks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/partner-schedule-blocks",
+        "description": "Get all partner schedule blocks"
+      }
+    },
+    {
+      "name": "Get Partner Schedule Block by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/partner-schedule-blocks/:id",
+        "description": "Get a partner schedule block by ID"
+      }
+    },
+    {
+      "name": "Update Partner Schedule Block",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/partner-schedule-blocks/:id",
+        "description": "Update a partner schedule block by ID"
+      }
+    },
+    {
+      "name": "Delete Partner Schedule Block",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/partner-schedule-blocks/:id",
+        "description": "Delete a partner schedule block by ID"
+      }
+    },
+    {
+      "name": "Create Mountain",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/mountains",
+        "description": "Create a mountain"
+      }
+    },
+    {
+      "name": "Get All Mountains",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/mountains",
+        "description": "Get all mountains"
+      }
+    },
+    {
+      "name": "Get Mountain by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/mountains/:id",
+        "description": "Get a mountain by ID"
+      }
+    },
+    {
+      "name": "Update Mountain",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/mountains/:id",
+        "description": "Update a mountain by ID"
+      }
+    },
+    {
+      "name": "Delete Mountain",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/mountains/:id",
+        "description": "Delete a mountain by ID"
+      }
+    },
+    {
+      "name": "Create Mountain Badge",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/mountain-badges",
+        "description": "Create a mountain badge"
+      }
+    },
+    {
+      "name": "Get All Mountain Badges",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/mountain-badges",
+        "description": "Get all mountain badges"
+      }
+    },
+    {
+      "name": "Get Mountain Badge by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/mountain-badges/:id",
+        "description": "Get a mountain badge by ID"
+      }
+    },
+    {
+      "name": "Update Mountain Badge",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/mountain-badges/:id",
+        "description": "Update a mountain badge by ID"
+      }
+    },
+    {
+      "name": "Delete Mountain Badge",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/mountain-badges/:id",
+        "description": "Delete a mountain badge by ID"
+      }
+    },
+    {
+      "name": "Create Service",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/services",
+        "description": "Create a service"
+      }
+    },
+    {
+      "name": "Get All Services",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/services",
+        "description": "Get all services"
+      }
+    },
+    {
+      "name": "Get Service by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/services/:id",
+        "description": "Get a service by ID"
+      }
+    },
+    {
+      "name": "Update Service",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/services/:id",
+        "description": "Update a service by ID"
+      }
+    },
+    {
+      "name": "Delete Service",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/services/:id",
+        "description": "Delete a service by ID"
+      }
+    },
+    {
+      "name": "Create Service Addon",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/service-addons",
+        "description": "Create a service addon"
+      }
+    },
+    {
+      "name": "Get All Service Addons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/service-addons",
+        "description": "Get all service addons"
+      }
+    },
+    {
+      "name": "Get Service Addon by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/service-addons/:id",
+        "description": "Get a service addon by ID"
+      }
+    },
+    {
+      "name": "Update Service Addon",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/service-addons/:id",
+        "description": "Update a service addon by ID"
+      }
+    },
+    {
+      "name": "Delete Service Addon",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/service-addons/:id",
+        "description": "Delete a service addon by ID"
+      }
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/bookings",
+        "description": "Create a booking"
+      }
+    },
+    {
+      "name": "Get All Bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/bookings",
+        "description": "Get all bookings"
+      }
+    },
+    {
+      "name": "Get Booking by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/bookings/:id",
+        "description": "Get a booking by ID"
+      }
+    },
+    {
+      "name": "Update Booking",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/bookings/:id",
+        "description": "Update a booking by ID"
+      }
+    },
+    {
+      "name": "Delete Booking",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/bookings/:id",
+        "description": "Delete a booking by ID"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+FROM node:20-bookworm-slim AS base
+ENV PNPM_HOME=/root/.local/share/pnpm
+ENV PATH=$PNPM_HOME:$PATH
+WORKDIR /app
+RUN corepack enable \
+    && apt-get update \
+    && apt-get install -y openssl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+RUN pnpm config set store-dir /app/.pnpm-store
+
+FROM base AS deps
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY apps/backend/package.json apps/backend/package.json
+RUN pnpm install --frozen-lockfile --filter ./apps/backend...
+
+FROM deps AS build
+COPY . .
+RUN pnpm --filter ./apps/backend prisma generate
+RUN pnpm --filter ./apps/backend build
+
+FROM base AS runner
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/.pnpm-store ./.pnpm-store
+COPY --from=build /app/apps/backend/dist ./apps/backend/dist
+COPY --from=build /app/apps/backend/prisma ./apps/backend/prisma
+COPY --from=build /app/apps/backend/package.json ./apps/backend/package.json
+EXPOSE 3000
+CMD ["node", "apps/backend/dist/main.js"]

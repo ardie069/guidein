@@ -1,12 +1,15 @@
 packages:
-  - apps/*
+  - apps/**/*
   - packages/*
 
 nodeLinker: hoisted
 
 onlyBuiltDependencies:
+  - '@apollo/protobufjs'
   - '@nestjs/core'
   - '@prisma/engines'
+  - bcrypt
   - esbuild
   - prisma
+  - sharp
   - unrs-resolver

@@ -52,7 +52,7 @@ export default function WelcomeScreen() {
               source={{ uri: image.uri }}
               className="w-full h-full object-cover"
             />
-            <Box className="absolute bottom-0 left-0 right-0 p-5">
+            <Box className="absolute bottom-10 left-0 right-0 p-5">
               <Text className="text-white text-3xl font-bold">
                 {image.title}
               </Text>
@@ -62,7 +62,7 @@ export default function WelcomeScreen() {
                   className="mt-5 text-black"
                   size="lg"
                   onPress={() => {
-                    router.push("/(auth)/login");
+                    router.push("/(auth)/switch");
                   }}>
                   <ButtonText>Gas Liburan</ButtonText>
                 </Button>
@@ -76,7 +76,7 @@ export default function WelcomeScreen() {
       <Box
         style={{
           position: "absolute",
-          bottom: 140,
+          bottom: 40,
           left: 0,
           right: 0,
           alignItems: "center",
