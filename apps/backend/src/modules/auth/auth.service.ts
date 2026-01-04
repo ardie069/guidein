@@ -51,6 +51,20 @@ export class AuthService {
 
   async register(createAuth: RegisterAuthDto): Promise<ResponseProps<object>> {
     try {
+      // check email already exists
+      const existingUser = await this.prisma.user.findUnique({
+        where: { email: createAuth.email },
+      });
+
+      if (existingUser) {
+        throw new UnauthorizedException('Email already in use');
+        // return ResponseData(
+        //   { message: 'Email already in use' },
+        //   'FAILURE',
+        //   400,
+        // );
+      }
+
       const user = await this.prisma.user.create({
         data: {
           name: createAuth.name,
