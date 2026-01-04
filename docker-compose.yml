@@ -10,7 +10,7 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:password@db:5432/guidein}
       PORT: ${PORT:-3000}
     command: >
-      sh -c "pnpm --filter ./apps/backend prisma migrate deploy && node apps/backend/dist/main.js"
+      sh -c "pnpm --filter backend exec prisma migrate deploy && node apps/backend/dist/main.js"
     depends_on:
       db:
         condition: service_healthy
