@@ -22,7 +22,7 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
-    "lib": ["ES5"]
+    "lib": ["ES5"],
   },
   "include": ["src/**/*", "test/**/*", "primsa.config.ts", "src/prisma/**/*"]
 }

@@ -34,6 +34,9 @@ export class AuthService {
         role: user.role,
         status: user.status,
       };
+
+      // debug
+      console.log(payload);
       return ResponseData(
         {
           access_token: this.jwtService.sign(payload),
@@ -58,11 +61,6 @@ export class AuthService {
 
       if (existingUser) {
         throw new UnauthorizedException('Email already in use');
-        // return ResponseData(
-        //   { message: 'Email already in use' },
-        //   'FAILURE',
-        //   400,
-        // );
       }
 
       const user = await this.prisma.user.create({
@@ -70,7 +68,7 @@ export class AuthService {
           name: createAuth.name,
           email: createAuth.email,
           password: await bcrypt.hash(createAuth.password, 10),
-          role: 'CUSTOMER',
+          role: createAuth.role,
           status: false,
         },
       });

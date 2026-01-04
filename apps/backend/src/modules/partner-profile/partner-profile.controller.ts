@@ -9,11 +9,13 @@ import {
   UsePipes,
   ValidationPipe,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { PartnerProfileService } from './partner-profile.service';
 import { CreatePartnerProfileDto } from './dto/create-partner-profile.dto';
 import { UpdatePartnerProfileDto } from './dto/update-partner-profile.dto';
 import { PaginationDto } from 'src/common/pagination/dto/pagination.dto';
+import { JwtAuthGuard } from '../auth/jwt.guard';
 
 @Controller('partner-profile')
 export class PartnerProfileController {
@@ -30,6 +32,7 @@ export class PartnerProfileController {
     return this.partnerProfileService.findAll(paginationDto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.partnerProfileService.findOne(id);
