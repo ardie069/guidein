@@ -1,6 +1,7 @@
 FROM node:20-bookworm-slim AS base
 ENV PNPM_HOME=/root/.local/share/pnpm
 ENV PATH=$PNPM_HOME:$PATH
+ENV DATABASE_URL=postgresql://postgres:password@db:5432/guidein
 WORKDIR /app
 RUN corepack enable \
     && apt-get update \
@@ -11,12 +12,12 @@ RUN pnpm config set store-dir /app/.pnpm-store
 FROM base AS deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/backend/package.json apps/backend/package.json
-RUN pnpm install --frozen-lockfile --filter ./apps/backend...
+RUN pnpm install --frozen-lockfile --filter backend...
 
 FROM deps AS build
 COPY . .
-RUN pnpm --filter ./apps/backend prisma generate
-RUN pnpm --filter ./apps/backend build
+RUN pnpm --filter backend prisma generate
+RUN pnpm --filter backend build
 
 FROM base AS runner
 ENV NODE_ENV=production
