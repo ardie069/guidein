@@ -89,6 +89,7 @@ export class AuthService {
       if (error instanceof UnauthorizedException) {
         throw error;
       }
+      console.log(error);
       throw new UnauthorizedException('Invalid credentials');
     }
   }
