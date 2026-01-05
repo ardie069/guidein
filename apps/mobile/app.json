@@ -19,8 +19,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
-      "package": "com.guidein.preview"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
@@ -44,14 +43,6 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    },
-    "extra": {
-      "router": {
-        "origin": false
-      },
-      "eas": {
-        "projectId": "6b11d91f-f21c-4d2f-a450-34e1a8bc9177"
-      }
     }
   }
 }
