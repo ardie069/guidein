@@ -1665,14 +1665,19 @@
   },
   "variable": [
     {
-      "id": "931b0773-c9fd-4af1-88e2-1a975e48a50c",
+      "id": "23b2b01d-4a7d-4d40-aa3a-a5b07f5bc298",
       "key": "baseUrl",
       "value": "http://localhost:3000"
     },
     {
-      "id": "3a033b13-a984-4c50-861b-e1bba193faf2",
+      "id": "75406cbf-ffc9-46a9-9297-c202a44ceb1c",
       "key": "token",
-      "value": ""
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImNtanplZmlmdjAwMDBod3FzbWFrMnNpM2kiLCJyb2xlIjoiUEFSVE5FUiIsInN0YXR1cyI6ZmFsc2UsImlhdCI6MTc2..."
+    },
+    {
+      "id": "2f85d3b2-8da8-457b-9ea4-14dc44764509",
+      "key": "baseUrlProd",
+      "value": "http://43.134.177.160:3000"
     }
   ]
 }

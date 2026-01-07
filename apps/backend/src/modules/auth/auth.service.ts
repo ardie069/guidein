@@ -35,8 +35,6 @@ export class AuthService {
         status: user.status,
       };
 
-      // debug
-      console.log(payload);
       return ResponseData(
         {
           access_token: this.jwtService.sign(payload),
@@ -54,6 +52,7 @@ export class AuthService {
 
   async register(createAuth: RegisterAuthDto): Promise<ResponseProps<object>> {
     try {
+      console.log(createAuth);
       // check email already exists
       const existingUser = await this.prisma.user.findUnique({
         where: { email: createAuth.email },
