@@ -10,6 +10,15 @@ dontev.config();
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // CORS Configuration
+  app.enableCors({
+    origin: process.env.CORS_ORIGIN?.split(',') || '*',
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
+    credentials: true,
+    maxAge: 3600,
+  });
+
   const prismaService = app.get(PrismaService);
   try {
     await prismaService.$queryRaw`SELECT 1`;
