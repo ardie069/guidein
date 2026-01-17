@@ -15,4 +15,17 @@ export class AppController {
   }> {
     return this.appService.getHello();
   }
+
+  @Get('health')
+  healthCheck(): {
+    status: string;
+    timestamp: string;
+    uptime: number;
+  } {
+    return {
+      status: 'ok',
+      timestamp: new Date().toISOString(),
+      uptime: process.uptime(),
+    };
+  }
 }

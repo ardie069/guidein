@@ -1,6 +1,15 @@
-import { View, Text, Button, styled, YGroup, Image, ScrollView } from "tamagui";
+import {
+  View,
+  Text,
+  Button,
+  styled,
+  YGroup,
+  Image,
+  ScrollView,
+  Avatar,
+} from "tamagui";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
-import { ChevronLeftIcon, MapPinIcon } from "lucide-react-native";
+import { ChevronLeftIcon, MapPinIcon, StarIcon } from "lucide-react-native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 type ShowScreenParams = {
@@ -10,7 +19,10 @@ type ShowScreenParams = {
 export default function ShowScreen() {
   const navigation =
     useNavigation<
-      NativeStackNavigationProp<{ OrderScreen: { id: string } }, "OrderScreen">
+      NativeStackNavigationProp<
+        { CheckoutScreen: { id: string } },
+        "CheckoutScreen"
+      >
     >();
   const route =
     useRoute<RouteProp<{ ShowScreen: ShowScreenParams }, "ShowScreen">>();
@@ -30,16 +42,22 @@ export default function ShowScreen() {
           left: 10,
           borderRadius: 25,
           padding: 10,
+          zIndex: 10,
+          backgroundColor: "#fbfbfb",
+          shadowColor: "#000",
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.3,
+          shadowRadius: 3,
+          elevation: 5,
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
         }}
         onTouchEnd={() => navigation.goBack()}>
         <ChevronLeftIcon size={20} color="#000" />
       </View>
 
-      <ScrollView
-        flex={1}
-        backgroundColor="#fbfbfb"
-        marginTop={100}
-        width="100%">
+      <ScrollView flex={1} backgroundColor="#fbfbfb" width="100%">
         {/* Content */}
         {/* Image Placeholder */}
         <Image
@@ -53,6 +71,7 @@ export default function ShowScreen() {
 
         <YGroup
           alignSelf="center"
+          paddingBottom={120}
           gap="$4"
           style={{
             width: "90%",
@@ -118,9 +137,12 @@ export default function ShowScreen() {
                     {Array(5)
                       .fill(0)
                       .map((_, i) => (
-                        <Text key={i} style={{ fontSize: 12 }}>
-                          ⭐️
-                        </Text>
+                        <StarIcon
+                          key={i}
+                          size={16}
+                          fill={i < 4 ? "#FFD700" : "none"}
+                          color={i < 4 ? "#FFD700" : "#CCCCCC"}
+                        />
                       ))}
                   </View>
                 </View>
@@ -160,7 +182,6 @@ export default function ShowScreen() {
               style={{
                 flexDirection: "row",
                 flexWrap: "wrap",
-
                 width: "100%",
                 gap: 15,
               }}>
@@ -191,6 +212,7 @@ export default function ShowScreen() {
               style={{
                 fontSize: 14,
                 color: "#333",
+                fontFamily: "PlusJakartaSansRegular",
               }}>
               Porter #{id} adalah porter berpengalaman yang siap membantu Anda
               dalam perjalanan petualangan Anda. Dengan pengetahuan luas tentang
@@ -200,11 +222,82 @@ export default function ShowScreen() {
               khawatir tentang beban tambahan.
             </Text>
           </YGroup.Item>
+
+          {/* Reviews Placeholder */}
+          <YGroup.Item>
+            <View>
+              <Text
+                style={{
+                  fontSize: 18,
+                  marginVertical: 18,
+                  color: "#333",
+                  fontFamily: "PlusJakartaSansSemiBold",
+                }}>
+                Ulasan Pelanggan ({id})
+              </Text>
+              <View
+                style={{
+                  flexDirection: "column",
+                }}>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    gap: 10,
+                    alignItems: "center",
+                  }}>
+                  <Avatar circular size="$5">
+                    <Avatar.Image src="http://picsum.photos/200/300" />
+                    <Avatar.Fallback backgroundColor="red" />
+                  </Avatar>
+                  <View>
+                    <Text
+                      style={{
+                        fontSize: 16,
+                        color: "#333",
+                        fontFamily: "PlusJakartaSansSemiBold",
+                      }}>
+                      Jane Smith
+                    </Text>
+                    <View style={{ flexDirection: "row", marginVertical: 4 }}>
+                      {Array(5)
+                        .fill(0)
+                        .map((_, i) => (
+                          <StarIcon
+                            key={i}
+                            size={16}
+                            fill={i < 5 ? "#FFD700" : "none"}
+                            color={i < 5 ? "#FFD700" : "#CCCCCC"}
+                          />
+                        ))}
+                    </View>
+                  </View>
+                </View>
+                <Text
+                  style={{
+                    fontSize: 14,
+                    color: "#333",
+                    marginTop: 8,
+                    fontFamily: "PlusJakartaSansRegular",
+                  }}>
+                  Porter #{id} sangat membantu dan profesional. Mereka membuat
+                  perjalanan saya jauh lebih mudah dan menyenangkan!
+                </Text>
+              </View>
+            </View>
+          </YGroup.Item>
         </YGroup>
       </ScrollView>
 
-      <HoverButton onPress={() => navigation.navigate("OrderScreen", { id })}>
-        <Text fontSize={16} fontWeight="bold">
+      <HoverButton
+        onPress={() => navigation.navigate("CheckoutScreen", { id })}>
+        <Text
+          style={{
+            color: "#fff",
+            fontSize: 18,
+            fontFamily: "PlusJakartaSansSemiBold",
+            width: "100%",
+            textAlign: "center",
+          }}>
           Checkout
         </Text>
       </HoverButton>
@@ -219,8 +312,11 @@ const HoverButton = styled(Button, {
   backgroundColor: "#006b46",
   color: "#fff",
   paddingVertical: 15,
-  borderRadius: 10,
+  borderRadius: 50,
   justifyContent: "center",
   alignItems: "center",
   height: 60,
+  elevation: 5,
+  shadowColor: "#000",
+  fontFamily: "PlusJakartaSansSemiBold",
 });

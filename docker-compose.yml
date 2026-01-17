@@ -1,13 +1,38 @@
 
 services:
+  # Reverse Proxy - Nginx
+  nginx:
+    image: nginx:latest
+    container_name: perjalanan-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health", "||", "exit", "1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - app-network
+
+  # API Service
   api:
     build:
       context: .
       dockerfile: apps/backend/Dockerfile
+    container_name: perjalanan-api
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:password@db:5432/guidein?schema=public}
       PORT: ${PORT:-3000}
-      NODE_ENV: ${NODE_ENV:-production}
+      NODE_ENV: ${NODE_ENV:-development}
     command: >
       sh -c "cd apps/backend && npx prisma migrate deploy && node dist/src/main.js"
     depends_on:
@@ -16,23 +41,56 @@ services:
     ports:
       - "3000:3000"
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health", "||", "exit", "1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - app-network
+    volumes:
+      - ./apps/backend/src:/app/apps/backend/src
 
+  # Database Service
   db:
-    image: postgres:15
+    image: postgres:15-alpine
+    container_name: perjalanan-db
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
       POSTGRES_DB: ${POSTGRES_DB:-guidein}
+      POSTGRES_INITDB_ARGS: "-c max_connections=200"
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - postgres_backup:/var/lib/postgresql/backup
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 10s
     restart: unless-stopped
+    networks:
+      - app-network
+    # Auto backup script
+    entrypoint: |
+      sh -c 'echo "$$POSTGRES_INIT_ARGS" &&
+      docker-entrypoint.sh postgres &
+      sleep 30;
+      while true; do
+        pg_dump -U $$POSTGRES_USER -d $$POSTGRES_DB > /var/lib/postgresql/backup/backup_$$(date +\%Y\%m\%d_\%H\%M\%S).sql 2>/dev/null || true;
+        sleep 86400;
+      done'
+
+networks:
+  app-network:
+    driver: bridge
 
 volumes:
   postgres_data:
+    driver: local
+  postgres_backup:
+    driver: local

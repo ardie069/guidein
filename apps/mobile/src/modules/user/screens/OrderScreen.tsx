@@ -1,4 +1,4 @@
-import { List, MoveRightIcon } from "lucide-react-native";
+import { ChevronLeftIcon } from "lucide-react-native";
 import { Button, Text, View, styled } from "tamagui";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -19,15 +19,12 @@ export default function OrderScreen() {
           position: "absolute",
           top: 40,
           left: 20,
-          backgroundColor: "#000",
+
           borderRadius: 25,
           padding: 10,
         }}
         onTouchEnd={() => navigation.goBack()}>
-        <MoveRightIcon
-          size={24}
-          style={{ transform: [{ rotate: "180deg" }] }}
-        />
+        <ChevronLeftIcon size={24} color="#000" />
       </View>
 
       {/* List of Payments Method */}
@@ -78,16 +75,16 @@ export default function OrderScreen() {
       </View>
 
       {/* Hover Button Continue */}
-      <Button
-        style={{
-          position: "absolute",
-          bottom: 40,
-          width: "90%",
-          backgroundColor: "#000",
-        }}
-        onPress={() => navigation.navigate("CheckoutScreen", { id: "123" })}>
-        <Text style={{ color: "#fff", fontSize: 16 }}>Lanjutkan</Text>
-      </Button>
+      <HoverButton onPress={() => alert("Pembayaran Diproses")}>
+        <Text
+          style={{
+            color: "#fff",
+            fontSize: 18,
+            fontFamily: "PlusJakartaSansSemiBold",
+          }}>
+          Lanjutkan Pembayaran
+        </Text>
+      </HoverButton>
     </View>
   );
 }
@@ -100,4 +97,19 @@ const ListItem = styled(View, {
   borderColor: "#ddd",
   padding: 10,
   borderRadius: 8,
+});
+
+const HoverButton = styled(Button, {
+  position: "absolute",
+  bottom: 30,
+  width: "90%",
+  backgroundColor: "#006b46",
+  color: "#fff",
+  paddingVertical: 15,
+  borderRadius: 50,
+  justifyContent: "center",
+  alignItems: "center",
+  height: 60,
+  elevation: 5,
+  shadowColor: "#000",
 });

@@ -1,0 +1,66 @@
+# Production VPS Setup (tanpa Nginx di Docker)
+# Gunakan file ini jika Nginx sudah di-install di server OS
+
+services:
+  # API Service
+  api:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: perjalanan-api
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:password@db:5432/guidein?schema=public}
+      PORT: ${PORT:-3000}
+      NODE_ENV: ${NODE_ENV:-production}
+    command: >
+      sh -c "cd apps/backend && npx prisma migrate deploy && node dist/src/main.js"
+    depends_on:
+      db:
+        condition: service_healthy
+    # Only expose to localhost, not to host
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health", "||", "exit", "1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - app-network
+
+  # Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: perjalanan-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-guidein}
+      POSTGRES_INITDB_ARGS: "-c max_connections=200"
+    # Only expose to localhost
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - postgres_backup:/var/lib/postgresql/backup
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  postgres_backup:
+    driver: local
