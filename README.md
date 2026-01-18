@@ -167,6 +167,8 @@ curl http://localhost/health
 
 ### Common Issues
 
+Untuk troubleshooting lengkap, baca [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)
+
 **API Service Mati**
 
 ```bash

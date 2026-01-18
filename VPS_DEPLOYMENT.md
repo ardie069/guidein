@@ -39,11 +39,8 @@ nano .env
 # Install dependencies
 pnpm install
 
-# Build backend
-pnpm build --filter=backend
-
-# Create dist folder
-cd apps/backend && npm run build
+# Build backend (from root directory)
+cd apps/backend && npm run build && cd ../..
 ```
 
 ### 3. Docker Setup (Development/Staging)

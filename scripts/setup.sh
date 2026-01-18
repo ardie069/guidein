@@ -34,7 +34,7 @@ echo ""
 
 # Build backend
 echo "🔨 Building backend..."
-pnpm build --filter=backend
+cd apps/backend && npm run build && cd ../..
 echo "✓ Backend built"
 echo ""
 

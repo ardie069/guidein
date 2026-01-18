@@ -46,7 +46,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 30s
+      start_period: 60s
     networks:
       - app-network
     volumes:
@@ -60,7 +60,6 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
       POSTGRES_DB: ${POSTGRES_DB:-guidein}
-      POSTGRES_INITDB_ARGS: "-c max_connections=200"
     ports:
       - "5432:5432"
     volumes:
@@ -75,15 +74,6 @@ services:
     restart: unless-stopped
     networks:
       - app-network
-    # Auto backup script
-    entrypoint: |
-      sh -c 'echo "$$POSTGRES_INIT_ARGS" &&
-      docker-entrypoint.sh postgres &
-      sleep 30;
-      while true; do
-        pg_dump -U $$POSTGRES_USER -d $$POSTGRES_DB > /var/lib/postgresql/backup/backup_$$(date +\%Y\%m\%d_\%H\%M\%S).sql 2>/dev/null || true;
-        sleep 86400;
-      done'
 
 networks:
   app-network:
