@@ -1,0 +1,15 @@
+# Timer to run the Perjalanan Adventure Auto-Heal periodically
+
+[Unit]
+Description=Run Perjalanan Adventure Auto-Heal every 5 minutes
+
+[Timer]
+# First run shortly after boot
+OnBootSec=1min
+# Run every 5 minutes thereafter
+OnUnitActiveSec=5min
+Unit=perjalanan-heal.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

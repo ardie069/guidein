@@ -1,0 +1,23 @@
+# Perjalanan Adventure Auto-Heal Service
+# NOTE: Replace EXEC_PATH_PLACEHOLDER below with the absolute path to your repo
+# e.g., /opt/perjalanan-adventure
+
+[Unit]
+Description=Perjalanan Adventure Auto-Heal (runs cron-heal.sh once)
+Documentation=https://github.com/khoirxz/guidein
+After=docker.service network-online.target
+Wants=docker.service network-online.target
+
+[Service]
+Type=oneshot
+# Run as root to allow service restarts without sudo
+User=root
+# Adjust the path to your repo; installer script will replace EXEC_PATH_PLACEHOLDER
+ExecStart=/bin/bash EXEC_PATH_PLACEHOLDER/scripts/cron-heal.sh
+# Ensure PATH includes common locations
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Optional: limit runtime
+TimeoutStartSec=5min
+
+[Install]
+WantedBy=multi-user.target
