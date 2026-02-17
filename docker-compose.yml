@@ -1,4 +1,3 @@
-
 services:
   # Reverse Proxy - Nginx
   nginx:
@@ -15,7 +14,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost/health", "||", "exit", "1"]
+      test: [ "CMD", "curl", "-f", "http://localhost/health", "||", "exit", "1" ]
       interval: 10s
       timeout: 5s
       retries: 3
@@ -42,7 +41,7 @@ services:
       - "127.0.0.1:3000:3000"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/health", "||", "exit", "1"]
+      test: [ "CMD", "curl", "-f", "http://localhost:3000/health", "||", "exit", "1" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -51,6 +50,8 @@ services:
       - app-network
     volumes:
       - ./apps/backend/src:/app/apps/backend/src
+      - ./packages/shared:/app/packages/shared
+      - /app/node_modules
 
   # Database Service
   db:
@@ -66,7 +67,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - postgres_backup:/var/lib/postgresql/backup
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
       interval: 10s
       timeout: 5s
       retries: 5

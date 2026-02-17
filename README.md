@@ -53,7 +53,7 @@ bash scripts/monitor.sh
 ├── apps/
 │   ├── backend/          # NestJS API Server
 │   ├── mobile/           # React Native App
-│   └── landing/          # Landing Page
+│   └── web/              # Landing Page + Admin Panel
 ├── packages/
 │   └── shared/           # Shared utilities
 ├── docker-compose.yml    # Development setup (with Nginx)
@@ -167,7 +167,7 @@ curl http://localhost/health
 
 ### Common Issues
 
-Untuk troubleshooting lengkap, baca [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)
+Untuk troubleshooting lengkap, baca [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
 
 **API Service Mati**
 
@@ -195,7 +195,7 @@ docker exec perjalanan-nginx nginx -s reload
 
 Untuk deployment ke VPS:
 
-1. Baca [VPS_DEPLOYMENT.md](./VPS_DEPLOYMENT.md) untuk detail
+1. Baca [VPS_DEPLOYMENT.md](docs/VPS_DEPLOYMENT.md) untuk detail
 2. Gunakan `docker-compose.prod.yml` tanpa Nginx di Docker
 3. Install Nginx di server OS
 4. Setup SSL dengan Let's Encrypt
@@ -214,10 +214,10 @@ sudo systemctl restart nginx
 
 ## 📚 Documentation
 
-- [DEPLOYMENT.md](./DEPLOYMENT.md) - Development & Staging guide
-- [VPS_DEPLOYMENT.md](./VPS_DEPLOYMENT.md) - Production VPS guide
-- [apps/backend/README.md](./apps/backend/README.md) - Backend docs
-- [apps/mobile/README.md](./apps/mobile/README.md) - Mobile docs
+- [DEPLOYMENT.md](docs/DEPLOYMENT.md) - Development & Staging guide
+- [VPS_DEPLOYMENT.md](docs/VPS_DEPLOYMENT.md) - Production VPS guide
+- [apps/backend/README.md](docs/apps/backend/README.md) - Backend docs
+- [apps/mobile/README.md](docs/apps/mobile/README.md) - Mobile docs
 
 ## 🔐 Auto Healing Features
 
@@ -303,7 +303,7 @@ MIT License
 
 ## 🤝 Contributing
 
-Contributions welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md)
+Contributions welcome! Please read [CONTRIBUTING.md](docs/CONTRIBUTING.md)
 
 ## 📞 Support
 

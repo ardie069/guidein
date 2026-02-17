@@ -1,13 +1,13 @@
 packages:
-  - apps/**/*
+  - apps/*
   - packages/*
 
 nodeLinker: hoisted
 
 onlyBuiltDependencies:
-  - '@apollo/protobufjs'
-  - '@nestjs/core'
-  - '@prisma/engines'
+  - "@apollo/protobufjs"
+  - "@nestjs/core"
+  - "@prisma/engines"
   - bcrypt
   - esbuild
   - prisma
